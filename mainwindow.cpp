@@ -83,8 +83,7 @@ void MainWindow::nouveau()
 
 void MainWindow::ouvrir()
 {
-    QString nom = QFileDialog::getOpenFileName(this, tr("Ouvrir un fichier"),
-                                               "", tr("Tous les fichiers (*)"));
+    QString nom = QFileDialog::getOpenFileName(this, tr("Ouvrir un fichier"), "", tr("Tous les fichiers (*)"));
     if (nom.isEmpty())
         return;
     QFile file(nom);
@@ -159,8 +158,7 @@ void MainWindow::rechercherSuivant(const QRegularExpression &re, Qt::CaseSensiti
 void MainWindow::rechercherPrecedent(const QRegularExpression &re, Qt::CaseSensitivity cs)
 {
     Q_UNUSED(cs);
-    QTextCursor found = editor->document()->find(re, editor->textCursor(),
-                                                 QTextDocument::FindBackward);
+    QTextCursor found = editor->document()->find(re, editor->textCursor(), QTextDocument::FindBackward);
     if (!found.isNull())
     {
         editor->setTextCursor(found);
